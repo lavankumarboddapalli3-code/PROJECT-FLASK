@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="title">Cart</h1>
+
+{% if cart|length == 0 %}
+
+<p class="subtitle">
+Your shopping cart is empty.
+"fill your'e cart with joy"
+</p>
+
+{% else %}
+
+<p class="subtitle">
+You have {{cart|length}} items in your cart
+</p>
+
+<a href="/cart_view" class="view-btn">View Cart Items</a>
+
+{% endif %}
+
+{% endblock %}

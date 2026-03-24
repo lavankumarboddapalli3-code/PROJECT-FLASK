@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="checkout-wrapper">
+
+<!-- DELIVERY FORM -->
+
+<div class="checkout-card">
+
+<h1>Delivery Details</h1>
+
+<form action="/order_success" method="post">
+
+<input type="text" placeholder="Full Name" required>
+<input type="text" placeholder="Phone Number" required>
+<input type="text" placeholder="Address" required>
+<input type="text" placeholder="City" required>
+<input type="text" placeholder="Pincode" required>
+
+<h3>Select Payment Mode</h3>
+
+<div class="payment-options">
+
+<label>
+<input type="radio" name="payment" required>
+Cash On Delivery
+</label>
+
+<label>
+<input type="radio" name="payment">
+UPI
+</label>
+
+<label>
+<input type="radio" name="payment">
+Credit / Debit Card
+</label>
+
+</div>
+
+<button class="buy-cart-btn">
+Place Order
+</button>
+
+</form>
+
+</div>
+
+<!-- ORDER SUMMARY -->
+
+<div class="summary-card">
+
+<h2>Order Summary</h2>
+
+<!-- BUY NOW PRODUCT -->
+
+{% if buy_product %}
+
+<div class="summary-item">
+
+<img src="{{ url_for('static', filename=buy_product.image) }}">
+
+<div>
+
+<div class="summary-name">
+{{ buy_product.name.replace("_"," ").title() }}
+</div>
+
+<div class="summary-price">
+₹{{ buy_product.price }}
+</div>
+
+<!-- QUANTITY CONTROL -->
+
+<form action="/checkout" method="post" class="qty-box">
+
+<input type="hidden" name="product_name" value="{{ buy_product.name }}">
+<input type="hidden" name="price" value="{{ buy_product.price }}">
+<input type="hidden" name="image" value="{{ buy_product.image }}">
+
+<button name="qty" value="{{ buy_product.qty - 1 if buy_product.qty > 1 else 1 }}">-</button>
+
+<span>{{ buy_product.qty }}</span>
+
+<button name="qty" value="{{ buy_product.qty + 1 }}">+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% else %}
+
+<!-- CART PRODUCTS -->
+
+{% for item in cart %}
+
+<div class="summary-item">
+
+<img src="{{ url_for('static', filename=item.image) }}">
+
+<div>
+
+<div class="summary-name">
+{{ item.name.replace("_"," ").title() }}
+</div>
+
+<div class="summary-price">
+₹{{ item.price }} × {{ item.qty }}
+</div>
+
+<div style = "font-size:13px;color:gray">
+size : {{item.size}}
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+<hr>
+
+<p>Subtotal : ₹{{ total }}</p>
+
+<p>Discount : -₹{{ discount }}</p>
+
+<p>Delivery Charges : ₹{{ delivery }}</p>
+
+<hr>
+
+<h3>Total : ₹{{ final_price }}</h3>
+
+</div>
+
+</div>
+
+{% endblock %}

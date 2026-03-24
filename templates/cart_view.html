@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cart-container">
+
+<h1 class="cart-title">Your Cart</h1>
+
+{% set ns = namespace(total=0) %}
+
+{% if cart|length == 0 %}
+
+<h2 class="empty-cart">Your Cart Is Empty</h2>
+
+{% else %}
+
+{% for item in cart %}
+
+{% set subtotal = item.price * item.qty %}
+{% set ns.total = ns.total + subtotal %}
+
+<div class="cart-item">
+
+<img src="{{ url_for('static', filename=item.image) }}" class="cart-img">
+
+<div class="cart-details">
+
+<h2>{{ item.name.replace("_"," ").replace(".jpg","").title() }}</h2>
+
+<p>Price : ₹{{ item.price }}</p>
+
+<p>Quantity : {{ item.qty }}</p>
+
+<p>Subtotal : ₹{{ subtotal }}</p>
+
+<div class="cart-buttons">
+
+<!-- REMOVE BUTTON FIXED -->
+<a href="/remove_item/{{ loop.index0 }}">
+<button class="remove-btn">Remove</button>
+</a>
+
+<form action="/checkout" method="POST">
+<input type="hidden" name="product_name" value="{{ item.name }}">
+<input type="hidden" name="price" value="{{ item.price }}">
+<input type="hidden" name="image" value="{{ item.image }}">
+<button class="buy-btn">Buy Now</button>
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+<hr class="cart-line">
+
+<h2 class="cart-total">
+Total Cart Value : ₹{{ ns.total }}
+</h2>
+
+{% endif %}
+
+</div>
+
+
+<style>
+
+.cart-container{
+width:80%;
+margin:60px auto;
+padding:40px;
+border-radius:10px;
+background:rgba(0,0,0,0.4);
+}
+
+.cart-title{
+text-align:center;
+margin-bottom:40px;
+}
+
+.cart-item{
+display:flex;
+align-items:center;
+gap:30px;
+margin-bottom:40px;
+padding:20px;
+border-radius:10px;
+background:rgba(255,255,255,0.05);
+}
+
+.cart-img{
+width:120px;
+border-radius:8px;
+}
+
+.cart-details h2{
+margin-bottom:10px;
+}
+
+.cart-buttons{
+margin-top:15px;
+display:flex;
+gap:15px;
+}
+
+.buy-btn{
+background:#00c2c7;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.remove-btn{
+background:#ff4d4d;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+color:white;
+font-weight:bold;
+}
+
+.cart-total{
+text-align:center;
+margin-top:20px;
+}
+
+.cart-line{
+margin:40px 0;
+}
+
+.empty-cart{
+text-align:center;
+margin-top:100px;
+}
+
+</style>
+
+{% endblock %}

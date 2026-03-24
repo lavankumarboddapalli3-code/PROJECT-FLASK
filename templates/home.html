@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="title">Welcome to shopping "Garage"</h1>
+<p class="subtitle">Built for Professional "FASHION" and for fixing your'e "FASHION"</p>
+
+<div class="curtain-container">
+
+  <!-- MEN CURTAIN -->
+  <a href="/men" class="curtain-panel">
+
+    <video autoplay muted loop playsinline class="curtain-video">
+      <source src="{{ url_for('static', filename='videos/men.mp4') }}" type="video/mp4">
+    </video>
+
+    <span class="curtain-text">MEN</span>
+
+  </a>
+
+
+  <!-- WOMEN CURTAIN -->
+  <a href="/women" class="curtain-panel">
+
+    <video autoplay muted loop playsinline class="curtain-video">
+      <source src="{{ url_for('static', filename='videos/women.mp4') }}" type="video/mp4">
+    </video>
+
+    <span class="curtain-text">WOMEN</span>
+
+  </a>
+
+</div>
+
+{% endblock %}

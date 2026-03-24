@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block background_video %}{% endblock %}
+
+{% block content %}
+
+<div class="product-page">
+
+<div class="product-video">
+
+<video id="productVideo" autoplay loop playsinline controls muted>
+
+<source src="{{ url_for('static', filename='videos/' + section + '/' + category + '/' + product.replace('.jpg','.mp4').replace('.png','.mp4')) }}" type="video/mp4">
+
+</video>
+
+</div>
+
+<div class="product-info">
+
+<h2>{{ product.replace("_"," ").replace(".jpg","").title() }}</h2>
+
+<p class="price">₹{{price}}</p>
+
+<div class="product-actions">
+
+<form action="/add_to_cart" method="POST">
+
+<input type="hidden" name="product_name" value="{{ product }}">
+<input type="hidden" name="price" value="{{ price }}">
+<input type="hidden" name="image" value="images/{{section}}/{{category}}/{{product}}">
+
+<select name="size" class="size-select" required>
+
+{% if category == "jeans" or category == "trouser" %}
+
+<option value="">Select Size</option>
+<option>26</option>
+<option>28</option>
+<option>30</option>
+<option>32</option>
+<option>34</option>
+
+{% elif category == "boots" or category == "heels" %}
+
+<option value="">Select Size</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+
+{% elif category == "accessories" %}
+
+<option value="Free Size">Free Size</option>
+
+{% else %}
+
+<option value="">Select Size</option>
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+
+{% endif %}
+
+</select>
+
+<button type="submit" class="cart-btn">Add To Cart</button>
+
+</form>
+
+<form action="/checkout" method="POST">
+
+<input type="hidden" name="product_name" value="{{product}}">
+<input type="hidden" name="price" value="{{price}}">
+<input type="hidden" name="image" value="images/{{section}}/{{category}}/{{product}}">
+
+<button class="buy-btn">Buy Now</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const video = document.getElementById("productVideo");
+
+video.muted = true;
+video.volume = 0;
+
+video.addEventListener("play", function(){
+    this.muted = true;
+    this.volume = 0;
+});
+
+</script>
+
+{% endblock %}

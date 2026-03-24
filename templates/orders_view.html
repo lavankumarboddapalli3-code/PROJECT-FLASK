@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 style="text-align:center;margin-top:40px;">My Orders</h1>
+
+{% for order in orders %}
+
+<div class="order-card">
+
+<img src="{{ url_for('static', filename=order.image) }}" class="order-img">
+
+<div class="order-details">
+
+<h3>{{ order.name.replace("_"," ").title() }}</h3>
+
+<p>₹{{ order.price }} × {{ order.qty }}</p>
+
+<p><b>Tracking ID :</b> {{ order.tracking }}</p>
+
+<!-- DELIVERY TRACKER -->
+
+<div class="tracker">
+
+<div class="step done">
+<span>✓</span>
+<p>Order Confirmed</p>
+</div>
+
+<div class="step done">
+<span>✓</span>
+<p>Packed</p>
+</div>
+
+<div class="step">
+<span>•</span>
+<p>Shipped</p>
+</div>
+
+<div class="step">
+<span>•</span>
+<p>Out For Delivery</p>
+</div>
+
+<div class="step">
+<span>•</span>
+<p>Delivered</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% if orders|length == 0 %}
+
+<h2 style="text-align:center;margin-top:100px;">
+No Orders Yet
+</h2>
+
+{% endif %}
+
+{% endblock %}

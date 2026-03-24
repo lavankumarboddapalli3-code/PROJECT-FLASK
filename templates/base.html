@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Garage Fashion</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+.auth-bg{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000000,#1f1f1f,#2c5364);
+font-family:Arial,Helvetica,sans-serif;
+}
+
+.auth-box{
+background:rgba(0,0,0,0.6);
+padding:40px;
+border-radius:10px;
+text-align:center;
+color:white;
+width:320px;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.auth-box h2{
+margin-bottom:20px;
+font-weight:600;
+}
+
+.auth-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:5px;
+}
+
+.auth-box button{
+width:100%;
+padding:10px;
+background:#00c2c7;
+border:none;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.auth-box a{
+color:#00c2c7;
+text-decoration:none;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% if not current_user.is_authenticated and request.endpoint not in ['login','signup'] %}
+
+<div class="auth-bg">
+
+<div class="auth-box">
+
+<h2>Garage Fashion</h2>
+
+<p>Please Login or Create Account</p>
+
+<a href="/login">Login</a> | <a href="/signup">Create Account</a>
+
+</div>
+
+</div>
+
+{% else %}
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+
+<div class="popup-message">
+{{ messages[0] }}
+</div>
+{% endif %}
+{% endwith %}
+
+{% block background_video %}
+
+<video autoplay muted loop playsinline id="bgVideo">
+<source src="{{ url_for('static', filename='images/background.mp4') }}" type="video/mp4">
+</video>
+
+{% endblock %}
+
+<div class="progress-bar"></div>
+
+<div class="ground"></div>
+
+<div class="border-walk">
+
+<img src="{{ url_for('static', filename='images/border_walk.gif') }}" class="border1">
+<img src="{{ url_for('static', filename='images/border_walk.gif') }}" class="border2">
+<img src="{{ url_for('static', filename='images/border_walk.gif') }}" class="border3">
+
+</div>
+
+<nav class="navbar">
+
+<a href="{{ url_for('home') }}" class="nav-item">Home</a>
+
+<a href="{{ url_for('about') }}" class="nav-item">About</a>
+
+<a href="{{ url_for('orders_page') }}" class="nav-item">Orders</a>
+
+<a href="{{ url_for('cart_page') }}" class="nav-item">
+Cart <span id="cart-count">0</span>
+</a>
+
+{% if current_user.is_authenticated %}
+
+<div class="profile-menu">
+
+<img src="{{ url_for('static', filename='images/profile.png') }}" class="profile-icon" onclick="toggleMenu()">
+
+<div id="profileDropdown" class="profile-dropdown">
+
+<a href="/about">About</a>
+<a href="/profile">Profile</a>
+<a href="/logout">Logout</a>
+
+</div>
+
+</div>
+
+{% else %}
+
+<a href="/login" class="nav-item">Login</a>
+
+<a href="/signup" class="nav-item">Signup</a>
+
+{% endif %}
+
+</nav>
+
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+
+<footer class="footer">
+© 2026 Garage Fashion
+</footer>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart") || "[]")
+document.getElementById("cart-count").innerText = cart.length
+
+</script>
+
+<div id="popup" class="popup">
+Item added to cart ✔
+</div>
+
+<script>
+
+function showPopup(){
+
+let p = document.getElementById("popup");
+
+p.style.display="block";
+
+setTimeout(()=>{
+p.style.display="none";
+},2000);
+
+}
+
+</script>
+
+{% endif %}
+
+</body>
+</html>
+
+
+<script>
+
+function toggleMenu(){
+
+let menu = document.getElementById("profileDropdown");
+
+if(menu.style.display === "block"){
+menu.style.display = "none";
+}else{
+menu.style.display = "block";
+}
+
+}
+
+</script>

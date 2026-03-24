@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block background_video %}{% endblock %}
+
+{% block content %}
+
+<div class="product-page-center">
+
+    <div class="product-grid">
+
+        {% for name, files in sections.items() %}
+
+        <div class="product-column">
+
+            <h2>{{ name.replace("_"," ").title() }}</h2>
+
+            <div class="product-scroll">
+
+                {% for file in files %}
+
+                <a href="/product/{{section}}/{{category}}/{{file}}">
+
+                    <img src="{{ url_for('static', filename='images/' + section + '/' + category + '/' + file) }}"
+                    class="product-img">
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

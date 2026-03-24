@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta http-equiv="refresh" content="1.0;url={{ '/' + page if page else '/' }}">
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+body{
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+/* runner row */
+
+.runner-line{
+display:flex;
+gap:15px;
+}
+
+/* runner size */
+
+.runner-line img{
+height:55px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="runner-line">
+
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+<img src="{{ url_for('static', filename='images/runner1.gif') }}">
+
+</div>
+
+</body>
+</html>

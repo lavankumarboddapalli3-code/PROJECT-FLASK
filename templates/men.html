@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block background_video %}
+<video autoplay muted loop playsinline class="sectionVideo">
+<source src="{{ url_for('static', filename='videos/men_bg.mp4') }}" type="video/mp4">
+</video>
+{% endblock %}
+
+{% block content %}
+
+<div class="category-grid">
+
+<a href="/men/trousers" class="category-card">Trousers</a>
+<a href="/men/jeans" class="category-card">Jeans</a>
+<a href="/men/shirts" class="category-card">Shirts</a>
+<a href="/men/jackets" class="category-card">Jackets</a>
+<a href="/men/belts" class="category-card">Belts</a>
+<a href="/men/boots" class="category-card">Boots</a>
+<a href="/men/accessories" class="category-card">Accessories</a>
+<a href="/men/traditional" class="category-card">Traditional</a>
+
+</div>
+
+{% endblock %}
